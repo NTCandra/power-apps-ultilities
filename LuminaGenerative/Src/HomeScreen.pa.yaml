@@ -1,0 +1,379 @@
+- HomeScreen:
+    Control: Screen
+    Properties:
+      Fill: =RGBA(248, 249, 250, 1)
+    Children:
+    - Header_BgRect:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =0
+          Width: =App.Width
+          Height: =64
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderThickness: =0
+    - Header_DividerRect:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =63
+          Width: =App.Width
+          Height: =1
+          Fill: =RGBA(229, 231, 235, 1)
+          BorderThickness: =0
+    - Header_LogoLabel:
+        Control: Label
+        Properties:
+          X: =24
+          Y: =0
+          Width: =300
+          Height: =64
+          Text: ="✦ Lumina Generative"
+          Color: =RGBA(99, 102, 241, 1)
+          Size: =18
+          FontWeight: =FontWeight.Bold
+          VerticalAlign: =VerticalAlign.Middle
+    - Header_UserLabel:
+        Control: Label
+        Properties:
+          X: =App.Width - 224
+          Y: =0
+          Width: =208
+          Height: =64
+          Text: =varCurrentUser.FullName
+          Color: =RGBA(107, 114, 128, 1)
+          Size: =13
+          Align: =Align.Right
+          VerticalAlign: =VerticalAlign.Middle
+    - Hero_TitleLabel:
+        Control: Label
+        Properties:
+          X: =0
+          Y: =96
+          Width: =App.Width
+          Height: =48
+          Text: ="Welcome to Lumina Generative"
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =28
+          FontWeight: =FontWeight.Bold
+          Align: =Align.Center
+          VerticalAlign: =VerticalAlign.Middle
+    - Hero_SubtitleLabel:
+        Control: Label
+        Properties:
+          X: =0
+          Y: =150
+          Width: =App.Width
+          Height: =28
+          Text: ="Your AI-powered hub for content, images, and learning materials"
+          Color: =RGBA(107, 114, 128, 1)
+          Size: =14
+          Align: =Align.Center
+          VerticalAlign: =VerticalAlign.Middle
+    - Card1_Container:
+        Control: GroupContainer
+        Properties:
+          X: =100
+          Y: =210
+          Width: =360
+          Height: =296
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(229, 231, 235, 1)
+          BorderThickness: =1
+          RadiusTopLeft: =12
+          RadiusTopRight: =12
+          RadiusBottomLeft: =12
+          RadiusBottomRight: =12
+        Children:
+        - Card1_AccentBg:
+            Control: Rectangle
+            Properties:
+              X: =0
+              Y: =0
+              Width: =360
+              Height: =80
+              Fill: =RGBA(238, 242, 255, 1)
+              BorderThickness: =0
+              RadiusTopLeft: =12
+              RadiusTopRight: =12
+              RadiusBottomLeft: =0
+              RadiusBottomRight: =0
+        - Card1_IconLabel:
+            Control: Label
+            Properties:
+              X: =0
+              Y: =0
+              Width: =360
+              Height: =80
+              Text: ="✍"
+              Size: =36
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+        - Card1_TitleLabel:
+            Control: Label
+            Properties:
+              X: =20
+              Y: =100
+              Width: =320
+              Height: =28
+              Text: ="Create Content"
+              Color: =RGBA(17, 24, 39, 1)
+              Size: =16
+              FontWeight: =FontWeight.Bold
+              VerticalAlign: =VerticalAlign.Middle
+        - Card1_DescLabel:
+            Control: Label
+            Properties:
+              X: =20
+              Y: =136
+              Width: =320
+              Height: =64
+              Text: ="Generate emails, blog posts, job descriptions, social captions, and more with AI."
+              Color: =RGBA(107, 114, 128, 1)
+              Size: =13
+              VerticalAlign: =VerticalAlign.Top
+        - Card1_Btn:
+            Control: Button
+            Properties:
+              X: =20
+              Y: =236
+              Width: =320
+              Height: =40
+              Text: ="Get Started  →"
+              Fill: =RGBA(99, 102, 241, 1)
+              Color: =RGBA(255, 255, 255, 1)
+              FontWeight: =FontWeight.Semibold
+              Size: =14
+              BorderThickness: =0
+              RadiusTopLeft: =8
+              RadiusTopRight: =8
+              RadiusBottomLeft: =8
+              RadiusBottomRight: =8
+              HoverFill: =RGBA(67, 56, 202, 1)
+              PressedFill: =RGBA(55, 48, 163, 1)
+              OnSelect: =Navigate(TextContentScreen, ScreenTransition.Fade)
+    - Card2_Container:
+        Control: GroupContainer
+        Properties:
+          X: =503
+          Y: =210
+          Width: =360
+          Height: =296
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(229, 231, 235, 1)
+          BorderThickness: =1
+          RadiusTopLeft: =12
+          RadiusTopRight: =12
+          RadiusBottomLeft: =12
+          RadiusBottomRight: =12
+        Children:
+        - Card2_AccentBg:
+            Control: Rectangle
+            Properties:
+              X: =0
+              Y: =0
+              Width: =360
+              Height: =80
+              Fill: =RGBA(236, 253, 245, 1)
+              BorderThickness: =0
+              RadiusTopLeft: =12
+              RadiusTopRight: =12
+              RadiusBottomLeft: =0
+              RadiusBottomRight: =0
+        - Card2_IconLabel:
+            Control: Label
+            Properties:
+              X: =0
+              Y: =0
+              Width: =360
+              Height: =80
+              Text: ="🎨"
+              Size: =36
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+        - Card2_TitleLabel:
+            Control: Label
+            Properties:
+              X: =20
+              Y: =100
+              Width: =320
+              Height: =28
+              Text: ="Generate Image"
+              Color: =RGBA(17, 24, 39, 1)
+              Size: =16
+              FontWeight: =FontWeight.Bold
+              VerticalAlign: =VerticalAlign.Middle
+        - Card2_DescLabel:
+            Control: Label
+            Properties:
+              X: =20
+              Y: =136
+              Width: =320
+              Height: =64
+              Text: ="Describe your vision and let AI create custom visuals in various styles and formats."
+              Color: =RGBA(107, 114, 128, 1)
+              Size: =13
+              VerticalAlign: =VerticalAlign.Top
+        - Card2_Btn:
+            Control: Button
+            Properties:
+              X: =20
+              Y: =236
+              Width: =320
+              Height: =40
+              Text: ="Get Started  →"
+              Fill: =RGBA(16, 185, 129, 1)
+              Color: =RGBA(255, 255, 255, 1)
+              FontWeight: =FontWeight.Semibold
+              Size: =14
+              BorderThickness: =0
+              RadiusTopLeft: =8
+              RadiusTopRight: =8
+              RadiusBottomLeft: =8
+              RadiusBottomRight: =8
+              HoverFill: =RGBA(5, 150, 105, 1)
+              PressedFill: =RGBA(4, 120, 87, 1)
+              OnSelect: =Navigate(ImageContentScreen, ScreenTransition.Fade)
+    - Card3_Container:
+        Control: GroupContainer
+        Properties:
+          X: =906
+          Y: =210
+          Width: =360
+          Height: =296
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(229, 231, 235, 1)
+          BorderThickness: =1
+          RadiusTopLeft: =12
+          RadiusTopRight: =12
+          RadiusBottomLeft: =12
+          RadiusBottomRight: =12
+        Children:
+        - Card3_AccentBg:
+            Control: Rectangle
+            Properties:
+              X: =0
+              Y: =0
+              Width: =360
+              Height: =80
+              Fill: =RGBA(255, 247, 237, 1)
+              BorderThickness: =0
+              RadiusTopLeft: =12
+              RadiusTopRight: =12
+              RadiusBottomLeft: =0
+              RadiusBottomRight: =0
+        - Card3_IconLabel:
+            Control: Label
+            Properties:
+              X: =0
+              Y: =0
+              Width: =360
+              Height: =80
+              Text: ="📚"
+              Size: =36
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+        - Card3_TitleLabel:
+            Control: Label
+            Properties:
+              X: =20
+              Y: =100
+              Width: =320
+              Height: =28
+              Text: ="Learning Materials"
+              Color: =RGBA(17, 24, 39, 1)
+              Size: =16
+              FontWeight: =FontWeight.Bold
+              VerticalAlign: =VerticalAlign.Middle
+        - Card3_DescLabel:
+            Control: Label
+            Properties:
+              X: =20
+              Y: =136
+              Width: =320
+              Height: =64
+              Text: ="Build complete training modules and SCORM-packaged eLearning courses with AI assistance."
+              Color: =RGBA(107, 114, 128, 1)
+              Size: =13
+              VerticalAlign: =VerticalAlign.Top
+        - Card3_Btn:
+            Control: Button
+            Properties:
+              X: =20
+              Y: =236
+              Width: =320
+              Height: =40
+              Text: ="Get Started  →"
+              Fill: =RGBA(245, 158, 11, 1)
+              Color: =RGBA(255, 255, 255, 1)
+              FontWeight: =FontWeight.Semibold
+              Size: =14
+              BorderThickness: =0
+              RadiusTopLeft: =8
+              RadiusTopRight: =8
+              RadiusBottomLeft: =8
+              RadiusBottomRight: =8
+              HoverFill: =RGBA(217, 119, 6, 1)
+              PressedFill: =RGBA(180, 83, 9, 1)
+              OnSelect: =Navigate(LearningMaterialsScreen, ScreenTransition.Fade)
+    - Footer_DividerRect:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =556
+          Width: =App.Width
+          Height: =1
+          Fill: =RGBA(229, 231, 235, 1)
+          BorderThickness: =0
+    - Footer_HistoryBtn:
+        Control: Button
+        Properties:
+          X: =App.Width / 2 - 148
+          Y: =572
+          Width: =136
+          Height: =36
+          Text: ="📋  View History"
+          Fill: =RGBA(0, 0, 0, 0)
+          Color: =RGBA(107, 114, 128, 1)
+          Size: =13
+          BorderThickness: =1
+          BorderColor: =RGBA(229, 231, 235, 1)
+          HoverFill: =RGBA(243, 244, 246, 1)
+          PressedFill: =RGBA(229, 231, 235, 1)
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          OnSelect: =Navigate(HistoryScreen, ScreenTransition.Fade)
+    - Footer_TonesBtn:
+        Control: Button
+        Properties:
+          X: =App.Width / 2 + 12
+          Y: =572
+          Width: =136
+          Height: =36
+          Text: ="🎛  Manage Tones"
+          Fill: =RGBA(0, 0, 0, 0)
+          Color: =RGBA(107, 114, 128, 1)
+          Size: =13
+          BorderThickness: =1
+          BorderColor: =RGBA(229, 231, 235, 1)
+          HoverFill: =RGBA(243, 244, 246, 1)
+          PressedFill: =RGBA(229, 231, 235, 1)
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          OnSelect: =Navigate(ToneManagerScreen, ScreenTransition.Fade)
+    - Footer_VersionLabel:
+        Control: Label
+        Properties:
+          X: =0
+          Y: =630
+          Width: =App.Width
+          Height: =24
+          Text: ="Lumina Generative v1.0  •  Powered by Copilot Studio & Power Automate"
+          Color: =RGBA(209, 213, 219, 1)
+          Size: =11
+          Align: =Align.Center
+          VerticalAlign: =VerticalAlign.Middle

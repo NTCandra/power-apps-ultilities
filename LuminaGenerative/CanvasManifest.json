@@ -1,0 +1,16 @@
+{
+  "FormatVersion": "2.0",
+  "SavedFromApplicationVersion": "3.24042.2",
+  "CorrelationId": "lumina-generative-hub-v1",
+  "PublishInfo": {
+    "Description": "Lumina Generative — AI-powered hub for content, images, and learning materials",
+    "AppIcon": "%icon%"
+  },
+  "ScreenWidth": 1366,
+  "ScreenHeight": 768,
+  "ScreenSizeBreakpoints": [1366, 1024, 640, 414],
+  "Name": "LuminaGenerative",
+  "LocalConnectionReferences": {},
+  "LocalDatabaseReferences": {},
+  "AppPreviewFlagsKey": {}
+}

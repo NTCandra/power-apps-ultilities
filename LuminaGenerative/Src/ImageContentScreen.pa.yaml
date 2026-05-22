@@ -1,0 +1,468 @@
+- ImageContentScreen:
+    Control: Screen
+    Properties:
+      Fill: =RGBA(248, 249, 250, 1)
+    Children:
+    # ── Header ────────────────────────────────────────────────────────────
+    - ICS_Header_BgRect:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =0
+          Width: =App.Width
+          Height: =64
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderThickness: =0
+    - ICS_Header_DividerRect:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =63
+          Width: =App.Width
+          Height: =1
+          Fill: =RGBA(229, 231, 235, 1)
+          BorderThickness: =0
+    - ICS_Header_BackBtn:
+        Control: Button
+        Properties:
+          X: =12
+          Y: =14
+          Width: =36
+          Height: =36
+          Text: ="←"
+          Fill: =RGBA(0, 0, 0, 0)
+          Color: =RGBA(107, 114, 128, 1)
+          Size: =18
+          BorderThickness: =0
+          HoverFill: =RGBA(243, 244, 246, 1)
+          PressedFill: =RGBA(229, 231, 235, 1)
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          OnSelect: =Navigate(HomeScreen, ScreenTransition.Fade)
+    - ICS_Header_TitleLabel:
+        Control: Label
+        Properties:
+          X: =56
+          Y: =0
+          Width: =280
+          Height: =64
+          Text: ="Generate Image"
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =16
+          FontWeight: =FontWeight.Bold
+          VerticalAlign: =VerticalAlign.Middle
+    - ICS_Header_LogoLabel:
+        Control: Label
+        Properties:
+          X: =App.Width - 200
+          Y: =0
+          Width: =188
+          Height: =64
+          Text: ="✦ Lumina"
+          Color: =RGBA(99, 102, 241, 1)
+          Size: =14
+          FontWeight: =FontWeight.Bold
+          Align: =Align.Right
+          VerticalAlign: =VerticalAlign.Middle
+    # ── Left Panel - Form ─────────────────────────────────────────────────
+    - ICS_LeftPanel_BgRect:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =64
+          Width: =420
+          Height: =704
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderThickness: =0
+    - ICS_LeftPanel_DividerRect:
+        Control: Rectangle
+        Properties:
+          X: =420
+          Y: =64
+          Width: =1
+          Height: =704
+          Fill: =RGBA(229, 231, 235, 1)
+          BorderThickness: =0
+    - ICS_Form_SectionTitle:
+        Control: Label
+        Properties:
+          X: =24
+          Y: =84
+          Width: =380
+          Height: =28
+          Text: ="Describe your image"
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =15
+          FontWeight: =FontWeight.Semibold
+          VerticalAlign: =VerticalAlign.Middle
+    - ICS_Description_FieldLabel:
+        Control: Label
+        Properties:
+          X: =24
+          Y: =128
+          Width: =380
+          Height: =20
+          Text: ="Image Description"
+          Color: =RGBA(55, 65, 81, 1)
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+    - ICS_Description_Input:
+        Control: TextInput
+        Properties:
+          X: =24
+          Y: =150
+          Width: =380
+          Height: =168
+          Mode: =TextInputMode.MultiLine
+          Default: =""
+          HintText: ="Describe the image in detail. Include subject, setting, mood, colors, and any specific visual elements you want."
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(209, 213, 219, 1)
+          FocusedBorderColor: =RGBA(16, 185, 129, 1)
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =14
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+    - ICS_Style_FieldLabel:
+        Control: Label
+        Properties:
+          X: =24
+          Y: =334
+          Width: =380
+          Height: =20
+          Text: ="Visual Style"
+          Color: =RGBA(55, 65, 81, 1)
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+    - ICS_Style_DD:
+        Control: DropDown
+        Properties:
+          X: =24
+          Y: =356
+          Width: =380
+          Height: =40
+          Items: =["Photorealistic", "Digital Illustration", "Flat Design", "Watercolor", "Minimalist", "Corporate / Business", "Hand-drawn Sketch", "3D Render"]
+          Default: ="Photorealistic"
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(209, 213, 219, 1)
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =14
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+    - ICS_Ratio_FieldLabel:
+        Control: Label
+        Properties:
+          X: =24
+          Y: =412
+          Width: =380
+          Height: =20
+          Text: ="Aspect Ratio"
+          Color: =RGBA(55, 65, 81, 1)
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+    - ICS_Ratio_DD:
+        Control: DropDown
+        Properties:
+          X: =24
+          Y: =434
+          Width: =380
+          Height: =40
+          Items: =["1:1 Square", "16:9 Landscape", "9:16 Portrait", "4:3 Standard", "3:2 Photo"]
+          Default: ="1:1 Square"
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(209, 213, 219, 1)
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =14
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+    - ICS_Mood_FieldLabel:
+        Control: Label
+        Properties:
+          X: =24
+          Y: =490
+          Width: =380
+          Height: =20
+          Text: ="Mood / Atmosphere"
+          Color: =RGBA(55, 65, 81, 1)
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+    - ICS_Mood_DD:
+        Control: DropDown
+        Properties:
+          X: =24
+          Y: =512
+          Width: =380
+          Height: =40
+          Items: =["Professional", "Bright & Energetic", "Calm & Peaceful", "Dark & Dramatic", "Warm & Inviting", "Futuristic / Tech"]
+          Default: ="Professional"
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(209, 213, 219, 1)
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =14
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+    - ICS_Generate_Btn:
+        Control: Button
+        Properties:
+          X: =24
+          Y: =572
+          Width: =380
+          Height: =48
+          Text: =If(varGenerating, "Generating...", "🎨  Generate Image")
+          Fill: =If(varGenerating, RGBA(110, 231, 183, 1), RGBA(16, 185, 129, 1))
+          Color: =RGBA(255, 255, 255, 1)
+          FontWeight: =FontWeight.Semibold
+          Size: =15
+          BorderThickness: =0
+          RadiusTopLeft: =10
+          RadiusTopRight: =10
+          RadiusBottomLeft: =10
+          RadiusBottomRight: =10
+          HoverFill: =If(varGenerating, RGBA(110, 231, 183, 1), RGBA(5, 150, 105, 1))
+          PressedFill: =RGBA(4, 120, 87, 1)
+          DisplayMode: =If(varGenerating || IsBlank(ICS_Description_Input.Text), DisplayMode.Disabled, DisplayMode.Edit)
+          OnSelect: =Set(varGenerating, true)
+    - ICS_ClearForm_Btn:
+        Control: Button
+        Properties:
+          X: =24
+          Y: =632
+          Width: =180
+          Height: =36
+          Text: ="Clear Form"
+          Fill: =RGBA(0, 0, 0, 0)
+          Color: =RGBA(107, 114, 128, 1)
+          Size: =13
+          BorderThickness: =1
+          BorderColor: =RGBA(229, 231, 235, 1)
+          HoverFill: =RGBA(243, 244, 246, 1)
+          PressedFill: =RGBA(229, 231, 235, 1)
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          OnSelect: =Set(varImageOutput, ""); Set(varGenerating, false)
+    # ── Right Panel - Output ──────────────────────────────────────────────
+    - ICS_RightPanel_BgRect:
+        Control: Rectangle
+        Properties:
+          X: =421
+          Y: =64
+          Width: =945
+          Height: =704
+          Fill: =RGBA(248, 249, 250, 1)
+          BorderThickness: =0
+    - ICS_Output_HeaderLabel:
+        Control: Label
+        Properties:
+          X: =445
+          Y: =84
+          Width: =500
+          Height: =28
+          Text: ="Generated Image"
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =15
+          FontWeight: =FontWeight.Semibold
+          VerticalAlign: =VerticalAlign.Middle
+    # Placeholder panel
+    - ICS_Placeholder_Container:
+        Control: GroupContainer
+        Properties:
+          X: =445
+          Y: =124
+          Width: =897
+          Height: =540
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(229, 231, 235, 1)
+          BorderThickness: =1
+          RadiusTopLeft: =12
+          RadiusTopRight: =12
+          RadiusBottomLeft: =12
+          RadiusBottomRight: =12
+          Visible: =!varGenerating && IsBlank(varImageOutput)
+        Children:
+        - ICS_PH_IconLabel:
+            Control: Label
+            Properties:
+              X: =0
+              Y: =195
+              Width: =897
+              Height: =64
+              Text: ="🎨"
+              Size: =52
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+        - ICS_PH_TitleLabel:
+            Control: Label
+            Properties:
+              X: =0
+              Y: =268
+              Width: =897
+              Height: =32
+              Text: ="Your image will appear here"
+              Color: =RGBA(156, 163, 175, 1)
+              Size: =16
+              FontWeight: =FontWeight.Semibold
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+        - ICS_PH_DescLabel:
+            Control: Label
+            Properties:
+              X: =200
+              Y: =308
+              Width: =497
+              Height: =44
+              Text: ="Describe your image on the left and click Generate Image to create it."
+              Color: =RGBA(209, 213, 219, 1)
+              Size: =13
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+    # Generating panel
+    - ICS_Generating_Container:
+        Control: GroupContainer
+        Properties:
+          X: =445
+          Y: =124
+          Width: =897
+          Height: =540
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(229, 231, 235, 1)
+          BorderThickness: =1
+          RadiusTopLeft: =12
+          RadiusTopRight: =12
+          RadiusBottomLeft: =12
+          RadiusBottomRight: =12
+          Visible: =varGenerating
+        Children:
+        - ICS_Gen_Label:
+            Control: Label
+            Properties:
+              X: =0
+              Y: =230
+              Width: =897
+              Height: =48
+              Text: ="🎨  Creating your image..."
+              Color: =RGBA(16, 185, 129, 1)
+              Size: =18
+              FontWeight: =FontWeight.Semibold
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+        - ICS_Gen_SubLabel:
+            Control: Label
+            Properties:
+              X: =180
+              Y: =286
+              Width: =537
+              Height: =36
+              Text: ="Your Copilot Studio agent is generating the image. This may take a moment."
+              Color: =RGBA(156, 163, 175, 1)
+              Size: =13
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+        - ICS_Gen_NoteLabel:
+            Control: Label
+            Properties:
+              X: =180
+              Y: =334
+              Width: =537
+              Height: =24
+              Text: ="ℹ Connect your Copilot Studio agent in Power Apps Studio to enable image generation."
+              Color: =RGBA(209, 213, 219, 1)
+              Size: =12
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+    # Image output panel
+    - ICS_ImageOutput_Container:
+        Control: GroupContainer
+        Properties:
+          X: =445
+          Y: =124
+          Width: =897
+          Height: =480
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(229, 231, 235, 1)
+          BorderThickness: =1
+          RadiusTopLeft: =12
+          RadiusTopRight: =12
+          RadiusBottomLeft: =12
+          RadiusBottomRight: =12
+          Visible: =!varGenerating && !IsBlank(varImageOutput)
+        Children:
+        - ICS_Out_Image:
+            Control: Image
+            Properties:
+              X: =20
+              Y: =20
+              Width: =857
+              Height: =440
+              Image: =varImageOutput
+              ImagePosition: =ImagePosition.Fit
+        - ICS_StyleBadge:
+            Control: Label
+            Properties:
+              X: =20
+              Y: =20
+              Width: =120
+              Height: =24
+              Text: =ICS_Style_DD.SelectedText.Value
+              Color: =RGBA(255, 255, 255, 1)
+              Fill: =RGBA(0, 0, 0, 0.5)
+              Size: =12
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+              RadiusTopLeft: =6
+              RadiusTopRight: =6
+              RadiusBottomLeft: =6
+              RadiusBottomRight: =6
+    - ICS_SaveHistory_Btn:
+        Control: Button
+        Properties:
+          X: =445
+          Y: =616
+          Width: =196
+          Height: =40
+          Text: ="💾  Save to History"
+          Fill: =RGBA(255, 255, 255, 1)
+          Color: =RGBA(16, 185, 129, 1)
+          Size: =14
+          BorderColor: =RGBA(16, 185, 129, 1)
+          BorderThickness: =1
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          HoverFill: =RGBA(236, 253, 245, 1)
+          PressedFill: =RGBA(209, 250, 229, 1)
+          Visible: =!varGenerating && !IsBlank(varImageOutput)
+          OnSelect: |-
+            =Collect(colGenerationHistory, {
+                RecordID: GUID(),
+                UserEmail: varCurrentUser.Email,
+                ContentType: "Image",
+                SubType: ICS_Style_DD.SelectedText.Value,
+                InputPrompt: ICS_Description_Input.Text,
+                OutputResult: varImageOutput,
+                GeneratedOn: Now()
+            });
+            Notify("Saved to history!", NotificationType.Success)
+    - ICS_CopilotNote_Label:
+        Control: Label
+        Properties:
+          X: =445
+          Y: =706
+          Width: =897
+          Height: =24
+          Text: ="ℹ To activate image generation: in Power Apps Studio → Insert → Copilot → select your agent"
+          Color: =RGBA(156, 163, 175, 1)
+          Size: =11
+          VerticalAlign: =VerticalAlign.Middle

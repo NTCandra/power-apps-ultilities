@@ -1,0 +1,633 @@
+- ToneManagerScreen:
+    Control: Screen
+    Properties:
+      Fill: =RGBA(248, 249, 250, 1)
+    Children:
+    # ── Header ────────────────────────────────────────────────────────────
+    - TMS_Header_BgRect:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =0
+          Width: =App.Width
+          Height: =64
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderThickness: =0
+    - TMS_Header_DividerRect:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =63
+          Width: =App.Width
+          Height: =1
+          Fill: =RGBA(229, 231, 235, 1)
+          BorderThickness: =0
+    - TMS_Header_BackBtn:
+        Control: Button
+        Properties:
+          X: =12
+          Y: =14
+          Width: =36
+          Height: =36
+          Text: ="←"
+          Fill: =RGBA(0, 0, 0, 0)
+          Color: =RGBA(107, 114, 128, 1)
+          Size: =18
+          BorderThickness: =0
+          HoverFill: =RGBA(243, 244, 246, 1)
+          PressedFill: =RGBA(229, 231, 235, 1)
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          OnSelect: =Navigate(HomeScreen, ScreenTransition.Fade)
+    - TMS_Header_TitleLabel:
+        Control: Label
+        Properties:
+          X: =56
+          Y: =0
+          Width: =280
+          Height: =64
+          Text: ="Manage Tones"
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =16
+          FontWeight: =FontWeight.Bold
+          VerticalAlign: =VerticalAlign.Middle
+    - TMS_Header_LogoLabel:
+        Control: Label
+        Properties:
+          X: =App.Width - 200
+          Y: =0
+          Width: =188
+          Height: =64
+          Text: ="✦ Lumina"
+          Color: =RGBA(99, 102, 241, 1)
+          Size: =14
+          FontWeight: =FontWeight.Bold
+          Align: =Align.Right
+          VerticalAlign: =VerticalAlign.Middle
+    # ── Left Panel - Tone List ─────────────────────────────────────────────
+    - TMS_LeftPanel_BgRect:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =64
+          Width: =440
+          Height: =704
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderThickness: =0
+    - TMS_LeftPanel_DividerRect:
+        Control: Rectangle
+        Properties:
+          X: =440
+          Y: =64
+          Width: =1
+          Height: =704
+          Fill: =RGBA(229, 231, 235, 1)
+          BorderThickness: =0
+    - TMS_ListHeader_Label:
+        Control: Label
+        Properties:
+          X: =20
+          Y: =84
+          Width: =280
+          Height: =28
+          Text: ="Your Custom Tones"
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =15
+          FontWeight: =FontWeight.Semibold
+          VerticalAlign: =VerticalAlign.Middle
+    - TMS_AddNew_Btn:
+        Control: Button
+        Properties:
+          X: =314
+          Y: =84
+          Width: =104
+          Height: =28
+          Text: ="+ Add New"
+          Fill: =RGBA(99, 102, 241, 1)
+          Color: =RGBA(255, 255, 255, 1)
+          Size: =12
+          FontWeight: =FontWeight.Semibold
+          BorderThickness: =0
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          HoverFill: =RGBA(67, 56, 202, 1)
+          PressedFill: =RGBA(55, 48, 163, 1)
+          OnSelect: =Set(varEditTone, {ToneID: "", ToneName: "", Description: "", Instruction: "", UserEmail: ""}); Set(varEditMode, true)
+    - TMS_PresetsHeader_Label:
+        Control: Label
+        Properties:
+          X: =20
+          Y: =128
+          Width: =404
+          Height: =20
+          Text: ="PRESET TONES (read-only)"
+          Color: =RGBA(156, 163, 175, 1)
+          Size: =11
+          FontWeight: =FontWeight.Semibold
+          VerticalAlign: =VerticalAlign.Middle
+    # Preset tones gallery
+    - TMS_Preset_Gallery:
+        Control: Gallery
+        Properties:
+          X: =0
+          Y: =150
+          Width: =440
+          Height: =192
+          Items: =colPresetTones
+          Layout: =Layout.Vertical
+          TemplateSize: =48
+          TemplatePadding: =0
+          ShowScrollbar: =false
+          BorderThickness: =0
+          Fill: =RGBA(248, 249, 250, 1)
+        Children:
+        - PresetGall_Bg:
+            Control: Rectangle
+            Properties:
+              X: =0
+              Y: =0
+              Width: =440
+              Height: =48
+              Fill: =RGBA(248, 249, 250, 1)
+              BorderThickness: =0
+        - PresetGall_Separator:
+            Control: Rectangle
+            Properties:
+              X: =20
+              Y: =47
+              Width: =400
+              Height: =1
+              Fill: =RGBA(229, 231, 235, 1)
+              BorderThickness: =0
+        - PresetGall_DotLabel:
+            Control: Label
+            Properties:
+              X: =20
+              Y: =0
+              Width: =8
+              Height: =48
+              Text: ="•"
+              Color: =RGBA(99, 102, 241, 1)
+              Size: =16
+              VerticalAlign: =VerticalAlign.Middle
+        - PresetGall_NameLabel:
+            Control: Label
+            Properties:
+              X: =36
+              Y: =0
+              Width: =180
+              Height: =48
+              Text: =ThisItem.ToneName
+              Color: =RGBA(55, 65, 81, 1)
+              Size: =13
+              FontWeight: =FontWeight.Semibold
+              VerticalAlign: =VerticalAlign.Middle
+        - PresetGall_InstrLabel:
+            Control: Label
+            Properties:
+              X: =220
+              Y: =6
+              Width: =204
+              Height: =36
+              Text: =Left(ThisItem.ToneInstruction, 80) & "..."
+              Color: =RGBA(156, 163, 175, 1)
+              Size: =11
+              VerticalAlign: =VerticalAlign.Top
+    - TMS_CustomHeader_Label:
+        Control: Label
+        Properties:
+          X: =20
+          Y: =358
+          Width: =404
+          Height: =20
+          Text: ="CUSTOM TONES"
+          Color: =RGBA(156, 163, 175, 1)
+          Size: =11
+          FontWeight: =FontWeight.Semibold
+          VerticalAlign: =VerticalAlign.Middle
+    # Custom tones gallery
+    - TMS_Custom_Gallery:
+        Control: Gallery
+        Properties:
+          X: =0
+          Y: =380
+          Width: =440
+          Height: =388
+          Items: =Filter(colCustomTones, UserEmail = varCurrentUser.Email)
+          Layout: =Layout.Vertical
+          TemplateSize: =72
+          TemplatePadding: =0
+          ShowScrollbar: =true
+          BorderThickness: =0
+          Fill: =RGBA(255, 255, 255, 1)
+        Children:
+        - CustomGall_Bg:
+            Control: Rectangle
+            Properties:
+              X: =0
+              Y: =0
+              Width: =440
+              Height: =72
+              Fill: =If(IsSelected(TMS_Custom_Gallery), RGBA(238, 242, 255, 1), RGBA(255, 255, 255, 1))
+              BorderThickness: =0
+        - CustomGall_Separator:
+            Control: Rectangle
+            Properties:
+              X: =20
+              Y: =71
+              Width: =400
+              Height: =1
+              Fill: =RGBA(229, 231, 235, 1)
+              BorderThickness: =0
+        - CustomGall_NameLabel:
+            Control: Label
+            Properties:
+              X: =16
+              Y: =10
+              Width: =280
+              Height: =24
+              Text: =ThisItem.ToneName
+              Color: =RGBA(17, 24, 39, 1)
+              Size: =14
+              FontWeight: =FontWeight.Semibold
+              VerticalAlign: =VerticalAlign.Middle
+        - CustomGall_DescLabel:
+            Control: Label
+            Properties:
+              X: =16
+              Y: =38
+              Width: =320
+              Height: =24
+              Text: =ThisItem.Description
+              Color: =RGBA(107, 114, 128, 1)
+              Size: =12
+              VerticalAlign: =VerticalAlign.Middle
+        - CustomGall_EditBtn:
+            Control: Button
+            Properties:
+              X: =348
+              Y: =14
+              Width: =44
+              Height: =28
+              Text: ="Edit"
+              Fill: =RGBA(0, 0, 0, 0)
+              Color: =RGBA(99, 102, 241, 1)
+              Size: =12
+              BorderThickness: =1
+              BorderColor: =RGBA(99, 102, 241, 1)
+              HoverFill: =RGBA(238, 242, 255, 1)
+              PressedFill: =RGBA(224, 231, 255, 1)
+              RadiusTopLeft: =6
+              RadiusTopRight: =6
+              RadiusBottomLeft: =6
+              RadiusBottomRight: =6
+              OnSelect: =Set(varEditTone, ThisItem); Set(varEditMode, true)
+        - CustomGall_HitArea:
+            Control: Button
+            Properties:
+              X: =0
+              Y: =0
+              Width: =344
+              Height: =72
+              Text: =""
+              Fill: =RGBA(0, 0, 0, 0)
+              BorderThickness: =0
+              HoverFill: =RGBA(238, 242, 255, 0.3)
+              PressedFill: =RGBA(224, 231, 255, 0.3)
+              OnSelect: =Set(varEditTone, ThisItem); Set(varEditMode, true)
+    # Empty custom tones state
+    - TMS_CustomEmpty_Label:
+        Control: Label
+        Properties:
+          X: =0
+          Y: =430
+          Width: =440
+          Height: =100
+          Text: ="No custom tones yet.&#10;Click + Add New to create one."
+          Color: =RGBA(156, 163, 175, 1)
+          Size: =13
+          Align: =Align.Center
+          VerticalAlign: =VerticalAlign.Middle
+          Visible: =IsEmpty(Filter(colCustomTones, UserEmail = varCurrentUser.Email))
+    # ── Right Panel - Add / Edit Form ─────────────────────────────────────
+    - TMS_RightPanel_BgRect:
+        Control: Rectangle
+        Properties:
+          X: =441
+          Y: =64
+          Width: =925
+          Height: =704
+          Fill: =RGBA(248, 249, 250, 1)
+          BorderThickness: =0
+    # No selection state
+    - TMS_NoEdit_Container:
+        Control: GroupContainer
+        Properties:
+          X: =465
+          Y: =104
+          Width: =877
+          Height: =520
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(229, 231, 235, 1)
+          BorderThickness: =1
+          RadiusTopLeft: =12
+          RadiusTopRight: =12
+          RadiusBottomLeft: =12
+          RadiusBottomRight: =12
+          Visible: =!varEditMode
+        Children:
+        - NE_IconLabel:
+            Control: Label
+            Properties:
+              X: =0
+              Y: =195
+              Width: =877
+              Height: =56
+              Text: ="🎛"
+              Size: =48
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+        - NE_TitleLabel:
+            Control: Label
+            Properties:
+              X: =0
+              Y: =260
+              Width: =877
+              Height: =32
+              Text: ="Select a tone to edit, or create a new one"
+              Color: =RGBA(156, 163, 175, 1)
+              Size: =15
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+        - NE_HintLabel:
+            Control: Label
+            Properties:
+              X: =200
+              Y: =300
+              Width: =477
+              Height: =40
+              Text: ="Custom tones let you define the writing style and voice for your AI-generated content."
+              Color: =RGBA(209, 213, 219, 1)
+              Size: =13
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+    # Edit / Add form
+    - TMS_Edit_Container:
+        Control: GroupContainer
+        Properties:
+          X: =465
+          Y: =84
+          Width: =877
+          Height: =580
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(229, 231, 235, 1)
+          BorderThickness: =1
+          RadiusTopLeft: =12
+          RadiusTopRight: =12
+          RadiusBottomLeft: =12
+          RadiusBottomRight: =12
+          Visible: =varEditMode
+        Children:
+        - Edit_FormTitleLabel:
+            Control: Label
+            Properties:
+              X: =24
+              Y: =24
+              Width: =600
+              Height: =28
+              Text: =If(IsBlank(varEditTone.ToneID), "Add New Custom Tone", "Edit Tone: " & varEditTone.ToneName)
+              Color: =RGBA(17, 24, 39, 1)
+              Size: =16
+              FontWeight: =FontWeight.Bold
+              VerticalAlign: =VerticalAlign.Middle
+        - Edit_DividerRect:
+            Control: Rectangle
+            Properties:
+              X: =24
+              Y: =64
+              Width: =829
+              Height: =1
+              Fill: =RGBA(229, 231, 235, 1)
+              BorderThickness: =0
+        - Edit_Name_FieldLabel:
+            Control: Label
+            Properties:
+              X: =24
+              Y: =84
+              Width: =400
+              Height: =20
+              Text: ="Tone Name"
+              Color: =RGBA(55, 65, 81, 1)
+              Size: =13
+              FontWeight: =FontWeight.Semibold
+        - Edit_Name_Input:
+            Control: TextInput
+            Properties:
+              X: =24
+              Y: =106
+              Width: =829
+              Height: =40
+              Default: =varEditTone.ToneName
+              HintText: ="e.g. Empathetic, Data-driven, Executive..."
+              Fill: =RGBA(255, 255, 255, 1)
+              BorderColor: =RGBA(209, 213, 219, 1)
+              FocusedBorderColor: =RGBA(99, 102, 241, 1)
+              Color: =RGBA(17, 24, 39, 1)
+              Size: =14
+              RadiusTopLeft: =8
+              RadiusTopRight: =8
+              RadiusBottomLeft: =8
+              RadiusBottomRight: =8
+        - Edit_Desc_FieldLabel:
+            Control: Label
+            Properties:
+              X: =24
+              Y: =162
+              Width: =400
+              Height: =20
+              Text: ="Short Description"
+              Color: =RGBA(55, 65, 81, 1)
+              Size: =13
+              FontWeight: =FontWeight.Semibold
+        - Edit_Desc_Input:
+            Control: TextInput
+            Properties:
+              X: =24
+              Y: =184
+              Width: =829
+              Height: =40
+              Default: =varEditTone.Description
+              HintText: ="A short description of when to use this tone."
+              Fill: =RGBA(255, 255, 255, 1)
+              BorderColor: =RGBA(209, 213, 219, 1)
+              FocusedBorderColor: =RGBA(99, 102, 241, 1)
+              Color: =RGBA(17, 24, 39, 1)
+              Size: =14
+              RadiusTopLeft: =8
+              RadiusTopRight: =8
+              RadiusBottomLeft: =8
+              RadiusBottomRight: =8
+        - Edit_Instruction_FieldLabel:
+            Control: Label
+            Properties:
+              X: =24
+              Y: =240
+              Width: =600
+              Height: =20
+              Text: ="Tone Instruction (prompt guidance for the AI)"
+              Color: =RGBA(55, 65, 81, 1)
+              Size: =13
+              FontWeight: =FontWeight.Semibold
+        - Edit_Instruction_Input:
+            Control: TextInput
+            Properties:
+              X: =24
+              Y: =262
+              Width: =829
+              Height: =168
+              Mode: =TextInputMode.MultiLine
+              Default: =varEditTone.Instruction
+              HintText: ="Describe the tone in detail for the AI. e.g.: 'Use empathetic language that acknowledges challenges. Be encouraging but realistic. Avoid jargon. Speak directly to the reader's emotional state.'"
+              Fill: =RGBA(255, 255, 255, 1)
+              BorderColor: =RGBA(209, 213, 219, 1)
+              FocusedBorderColor: =RGBA(99, 102, 241, 1)
+              Color: =RGBA(17, 24, 39, 1)
+              Size: =14
+              RadiusTopLeft: =8
+              RadiusTopRight: =8
+              RadiusBottomLeft: =8
+              RadiusBottomRight: =8
+        - Edit_Preview_FieldLabel:
+            Control: Label
+            Properties:
+              X: =24
+              Y: =446
+              Width: =600
+              Height: =20
+              Text: ="Preview"
+              Color: =RGBA(156, 163, 175, 1)
+              Size: =12
+              FontWeight: =FontWeight.Semibold
+        - Edit_Preview_Label:
+            Control: Label
+            Properties:
+              X: =24
+              Y: =468
+              Width: =829
+              Height: =60
+              Text: =If(
+                  IsBlank(Edit_Name_Input.Text),
+                  "Enter a tone name above to preview it here.",
+                  """" & Edit_Name_Input.Text & """ — " & If(IsBlank(Edit_Desc_Input.Text), "(no description)", Edit_Desc_Input.Text)
+              )
+              Color: =If(IsBlank(Edit_Name_Input.Text), RGBA(209, 213, 219, 1), RGBA(107, 114, 128, 1))
+              Size: =13
+              VerticalAlign: =VerticalAlign.Middle
+        - Edit_SaveBtn:
+            Control: Button
+            Properties:
+              X: =24
+              Y: =536
+              Width: =200
+              Height: =40
+              Text: ="💾  Save Tone"
+              Fill: =RGBA(99, 102, 241, 1)
+              Color: =RGBA(255, 255, 255, 1)
+              FontWeight: =FontWeight.Semibold
+              Size: =14
+              BorderThickness: =0
+              RadiusTopLeft: =8
+              RadiusTopRight: =8
+              RadiusBottomLeft: =8
+              RadiusBottomRight: =8
+              HoverFill: =RGBA(67, 56, 202, 1)
+              PressedFill: =RGBA(55, 48, 163, 1)
+              DisplayMode: =If(IsBlank(Edit_Name_Input.Text) || IsBlank(Edit_Instruction_Input.Text), DisplayMode.Disabled, DisplayMode.Edit)
+              OnSelect: |-
+                =If(
+                    IsBlank(varEditTone.ToneID),
+                    Collect(
+                        colCustomTones,
+                        {
+                            ToneID: GUID(),
+                            ToneName: Edit_Name_Input.Text,
+                            Description: Edit_Desc_Input.Text,
+                            Instruction: Edit_Instruction_Input.Text,
+                            UserEmail: varCurrentUser.Email
+                        }
+                    ),
+                    Patch(
+                        colCustomTones,
+                        LookUp(colCustomTones, ToneID = varEditTone.ToneID),
+                        {
+                            ToneName: Edit_Name_Input.Text,
+                            Description: Edit_Desc_Input.Text,
+                            Instruction: Edit_Instruction_Input.Text
+                        }
+                    )
+                );
+                Collect(
+                    colAllTones,
+                    {ToneName: Edit_Name_Input.Text}
+                );
+                Set(varEditMode, false);
+                Notify("Tone saved!", NotificationType.Success)
+        - Edit_DeleteBtn:
+            Control: Button
+            Properties:
+              X: =240
+              Y: =536
+              Width: =160
+              Height: =40
+              Text: ="🗑  Delete Tone"
+              Fill: =RGBA(0, 0, 0, 0)
+              Color: =RGBA(239, 68, 68, 1)
+              Size: =14
+              BorderThickness: =1
+              BorderColor: =RGBA(239, 68, 68, 1)
+              HoverFill: =RGBA(254, 242, 242, 1)
+              PressedFill: =RGBA(254, 226, 226, 1)
+              RadiusTopLeft: =8
+              RadiusTopRight: =8
+              RadiusBottomLeft: =8
+              RadiusBottomRight: =8
+              Visible: =!IsBlank(varEditTone.ToneID)
+              OnSelect: |-
+                =Remove(colCustomTones, LookUp(colCustomTones, ToneID = varEditTone.ToneID));
+                Set(varEditMode, false);
+                Notify("Tone deleted.", NotificationType.Information)
+        - Edit_CancelBtn:
+            Control: Button
+            Properties:
+              X: =729
+              Y: =536
+              Width: =124
+              Height: =40
+              Text: ="Cancel"
+              Fill: =RGBA(0, 0, 0, 0)
+              Color: =RGBA(107, 114, 128, 1)
+              Size: =14
+              BorderThickness: =1
+              BorderColor: =RGBA(229, 231, 235, 1)
+              HoverFill: =RGBA(243, 244, 246, 1)
+              PressedFill: =RGBA(229, 231, 235, 1)
+              RadiusTopLeft: =8
+              RadiusTopRight: =8
+              RadiusBottomLeft: =8
+              RadiusBottomRight: =8
+              OnSelect: =Set(varEditMode, false)
+    - TMS_DataverseNote_Label:
+        Control: Label
+        Properties:
+          X: =465
+          Y: =682
+          Width: =877
+          Height: =40
+          Text: ="ℹ After import: Add Dataverse connection → replace colCustomTones with lu_CustomTones table; update Save/Delete actions to use Patch() and Remove() on Dataverse."
+          Color: =RGBA(156, 163, 175, 1)
+          Size: =11
+          VerticalAlign: =VerticalAlign.Middle

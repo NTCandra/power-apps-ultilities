@@ -1,0 +1,40 @@
+- App:
+    Control: App
+    Properties:
+      StartScreen: =HomeScreen
+      OnStart: |-
+        =Set(varCurrentUser, User());
+        Set(varHistoryFilter, "All");
+        Set(varGenerating, false);
+        Set(varOutputText, "");
+        Set(varImageOutput, "");
+        Set(varFlowStatus, "");
+        Set(varFlowStatusType, "");
+        ClearCollect(
+            colPresetTones,
+            {ToneName: "Professional", ToneInstruction: "Use a professional, polished tone that conveys credibility and expertise."},
+            {ToneName: "Friendly",     ToneInstruction: "Use a warm, approachable tone that feels welcoming and relatable."},
+            {ToneName: "Formal",       ToneInstruction: "Use a formal, authoritative tone suitable for official communications."},
+            {ToneName: "Casual",       ToneInstruction: "Use a casual, conversational tone that feels natural and easy-going."},
+            {ToneName: "Concise",      ToneInstruction: "Be brief and to the point. Avoid unnecessary words or elaboration."},
+            {ToneName: "Detailed",     ToneInstruction: "Provide thorough, comprehensive content with relevant details and examples."}
+        );
+        ClearCollect(
+            colGenerationHistory,
+            {RecordID: "", UserEmail: "", ContentType: "", SubType: "", InputPrompt: "", OutputResult: "", GeneratedOn: Now()}
+        );
+        Clear(colGenerationHistory);
+        ClearCollect(
+            colCustomTones,
+            {ToneID: "", ToneName: "", Description: "", Instruction: "", UserEmail: ""}
+        );
+        Clear(colCustomTones);
+        ClearCollect(
+            colAllTones,
+            {ToneName: "Professional"},
+            {ToneName: "Friendly"},
+            {ToneName: "Formal"},
+            {ToneName: "Casual"},
+            {ToneName: "Concise"},
+            {ToneName: "Detailed"}
+        )

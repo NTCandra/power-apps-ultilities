@@ -1,0 +1,548 @@
+- LearningMaterialsScreen:
+    Control: Screen
+    Properties:
+      Fill: =RGBA(248, 249, 250, 1)
+    Children:
+    # ── Header ────────────────────────────────────────────────────────────
+    - LMS_Header_BgRect:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =0
+          Width: =App.Width
+          Height: =64
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderThickness: =0
+    - LMS_Header_DividerRect:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =63
+          Width: =App.Width
+          Height: =1
+          Fill: =RGBA(229, 231, 235, 1)
+          BorderThickness: =0
+    - LMS_Header_BackBtn:
+        Control: Button
+        Properties:
+          X: =12
+          Y: =14
+          Width: =36
+          Height: =36
+          Text: ="←"
+          Fill: =RGBA(0, 0, 0, 0)
+          Color: =RGBA(107, 114, 128, 1)
+          Size: =18
+          BorderThickness: =0
+          HoverFill: =RGBA(243, 244, 246, 1)
+          PressedFill: =RGBA(229, 231, 235, 1)
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          OnSelect: =Navigate(HomeScreen, ScreenTransition.Fade)
+    - LMS_Header_TitleLabel:
+        Control: Label
+        Properties:
+          X: =56
+          Y: =0
+          Width: =360
+          Height: =64
+          Text: ="Create Learning Materials"
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =16
+          FontWeight: =FontWeight.Bold
+          VerticalAlign: =VerticalAlign.Middle
+    - LMS_Header_LogoLabel:
+        Control: Label
+        Properties:
+          X: =App.Width - 200
+          Y: =0
+          Width: =188
+          Height: =64
+          Text: ="✦ Lumina"
+          Color: =RGBA(99, 102, 241, 1)
+          Size: =14
+          FontWeight: =FontWeight.Bold
+          Align: =Align.Right
+          VerticalAlign: =VerticalAlign.Middle
+    # ── Left Panel - Form (wider: 560px) ──────────────────────────────────
+    - LMS_LeftPanel_BgRect:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =64
+          Width: =560
+          Height: =704
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderThickness: =0
+    - LMS_LeftPanel_DividerRect:
+        Control: Rectangle
+        Properties:
+          X: =560
+          Y: =64
+          Width: =1
+          Height: =704
+          Fill: =RGBA(229, 231, 235, 1)
+          BorderThickness: =0
+    - LMS_Form_SectionTitle:
+        Control: Label
+        Properties:
+          X: =24
+          Y: =84
+          Width: =520
+          Height: =28
+          Text: ="Configure your training module"
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =15
+          FontWeight: =FontWeight.Semibold
+          VerticalAlign: =VerticalAlign.Middle
+    - LMS_Title_FieldLabel:
+        Control: Label
+        Properties:
+          X: =24
+          Y: =128
+          Width: =520
+          Height: =20
+          Text: ="Module Title"
+          Color: =RGBA(55, 65, 81, 1)
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+    - LMS_Title_Input:
+        Control: TextInput
+        Properties:
+          X: =24
+          Y: =150
+          Width: =520
+          Height: =40
+          Default: =""
+          HintText: ="e.g. Onboarding for New Employees, Data Privacy Awareness..."
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(209, 213, 219, 1)
+          FocusedBorderColor: =RGBA(245, 158, 11, 1)
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =14
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+    - LMS_Audience_FieldLabel:
+        Control: Label
+        Properties:
+          X: =24
+          Y: =206
+          Width: =250
+          Height: =20
+          Text: ="Target Audience"
+          Color: =RGBA(55, 65, 81, 1)
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+    - LMS_Difficulty_FieldLabel:
+        Control: Label
+        Properties:
+          X: =294
+          Y: =206
+          Width: =250
+          Height: =20
+          Text: ="Difficulty Level"
+          Color: =RGBA(55, 65, 81, 1)
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+    - LMS_Audience_Input:
+        Control: TextInput
+        Properties:
+          X: =24
+          Y: =228
+          Width: =250
+          Height: =40
+          Default: =""
+          HintText: ="e.g. All staff, Sales team..."
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(209, 213, 219, 1)
+          FocusedBorderColor: =RGBA(245, 158, 11, 1)
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =14
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+    - LMS_Difficulty_DD:
+        Control: DropDown
+        Properties:
+          X: =294
+          Y: =228
+          Width: =250
+          Height: =40
+          Items: =["Beginner", "Intermediate", "Advanced", "Mixed / All Levels"]
+          Default: ="Beginner"
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(209, 213, 219, 1)
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =14
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+    - LMS_Duration_FieldLabel:
+        Control: Label
+        Properties:
+          X: =24
+          Y: =284
+          Width: =250
+          Height: =20
+          Text: ="Estimated Duration"
+          Color: =RGBA(55, 65, 81, 1)
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+    - LMS_Format_FieldLabel:
+        Control: Label
+        Properties:
+          X: =294
+          Y: =284
+          Width: =250
+          Height: =20
+          Text: ="Output Format"
+          Color: =RGBA(55, 65, 81, 1)
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+    - LMS_Duration_DD:
+        Control: DropDown
+        Properties:
+          X: =24
+          Y: =306
+          Width: =250
+          Height: =40
+          Items: =["15 minutes", "30 minutes", "1 hour", "2 hours", "Half day", "Full day"]
+          Default: ="30 minutes"
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(209, 213, 219, 1)
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =14
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+    - LMS_Format_DD:
+        Control: DropDown
+        Properties:
+          X: =294
+          Y: =306
+          Width: =250
+          Height: =40
+          Items: =["SCORM Package", "PowerPoint Slides", "PDF Handout", "Word Document"]
+          Default: ="SCORM Package"
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(209, 213, 219, 1)
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =14
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+    - LMS_Objectives_FieldLabel:
+        Control: Label
+        Properties:
+          X: =24
+          Y: =362
+          Width: =520
+          Height: =20
+          Text: ="Learning Objectives"
+          Color: =RGBA(55, 65, 81, 1)
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+    - LMS_Objectives_Input:
+        Control: TextInput
+        Properties:
+          X: =24
+          Y: =384
+          Width: =520
+          Height: =96
+          Mode: =TextInputMode.MultiLine
+          Default: =""
+          HintText: ="List the learning objectives, one per line. e.g.:&#10;- Understand data privacy regulations&#10;- Identify phishing attempts&#10;- Apply secure password practices"
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(209, 213, 219, 1)
+          FocusedBorderColor: =RGBA(245, 158, 11, 1)
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =14
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+    - LMS_Topics_FieldLabel:
+        Control: Label
+        Properties:
+          X: =24
+          Y: =496
+          Width: =520
+          Height: =20
+          Text: ="Key Topics / Content Outline"
+          Color: =RGBA(55, 65, 81, 1)
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+    - LMS_Topics_Input:
+        Control: TextInput
+        Properties:
+          X: =24
+          Y: =518
+          Width: =520
+          Height: =80
+          Mode: =TextInputMode.MultiLine
+          Default: =""
+          HintText: ="Briefly list the main topics or sections to cover."
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(209, 213, 219, 1)
+          FocusedBorderColor: =RGBA(245, 158, 11, 1)
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =14
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+    - LMS_Generate_Btn:
+        Control: Button
+        Properties:
+          X: =24
+          Y: =616
+          Width: =520
+          Height: =48
+          Text: =If(varGenerating, "Generating...", "📚  Generate Learning Material")
+          Fill: =If(varGenerating, RGBA(253, 230, 138, 1), RGBA(245, 158, 11, 1))
+          Color: =RGBA(255, 255, 255, 1)
+          FontWeight: =FontWeight.Semibold
+          Size: =15
+          BorderThickness: =0
+          RadiusTopLeft: =10
+          RadiusTopRight: =10
+          RadiusBottomLeft: =10
+          RadiusBottomRight: =10
+          HoverFill: =If(varGenerating, RGBA(253, 230, 138, 1), RGBA(217, 119, 6, 1))
+          PressedFill: =RGBA(180, 83, 9, 1)
+          DisplayMode: =If(varGenerating || IsBlank(LMS_Title_Input.Text), DisplayMode.Disabled, DisplayMode.Edit)
+          OnSelect: =Set(varGenerating, true); Set(varFlowStatus, ""); Set(varFlowStatusType, "")
+    # ── Right Panel - Output ──────────────────────────────────────────────
+    - LMS_RightPanel_BgRect:
+        Control: Rectangle
+        Properties:
+          X: =561
+          Y: =64
+          Width: =805
+          Height: =704
+          Fill: =RGBA(248, 249, 250, 1)
+          BorderThickness: =0
+    - LMS_Output_HeaderLabel:
+        Control: Label
+        Properties:
+          X: =585
+          Y: =84
+          Width: =500
+          Height: =28
+          Text: ="Generation Status"
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =15
+          FontWeight: =FontWeight.Semibold
+          VerticalAlign: =VerticalAlign.Middle
+    # Placeholder panel
+    - LMS_Placeholder_Container:
+        Control: GroupContainer
+        Properties:
+          X: =585
+          Y: =124
+          Width: =757
+          Height: =480
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(229, 231, 235, 1)
+          BorderThickness: =1
+          RadiusTopLeft: =12
+          RadiusTopRight: =12
+          RadiusBottomLeft: =12
+          RadiusBottomRight: =12
+          Visible: =!varGenerating && IsBlank(varFlowStatus)
+        Children:
+        - LMS_PH_IconLabel:
+            Control: Label
+            Properties:
+              X: =0
+              Y: =162
+              Width: =757
+              Height: =64
+              Text: ="📚"
+              Size: =52
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+        - LMS_PH_TitleLabel:
+            Control: Label
+            Properties:
+              X: =0
+              Y: =234
+              Width: =757
+              Height: =32
+              Text: ="Ready to generate"
+              Color: =RGBA(156, 163, 175, 1)
+              Size: =16
+              FontWeight: =FontWeight.Semibold
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+        - LMS_PH_DescLabel:
+            Control: Label
+            Properties:
+              X: =100
+              Y: =274
+              Width: =557
+              Height: =60
+              Text: ="Fill in the module details on the left and click Generate to trigger the Power Automate flow."
+              Color: =RGBA(209, 213, 219, 1)
+              Size: =13
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+    # Generating panel
+    - LMS_Generating_Container:
+        Control: GroupContainer
+        Properties:
+          X: =585
+          Y: =124
+          Width: =757
+          Height: =480
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(229, 231, 235, 1)
+          BorderThickness: =1
+          RadiusTopLeft: =12
+          RadiusTopRight: =12
+          RadiusBottomLeft: =12
+          RadiusBottomRight: =12
+          Visible: =varGenerating
+        Children:
+        - LMS_Gen_Label:
+            Control: Label
+            Properties:
+              X: =0
+              Y: =195
+              Width: =757
+              Height: =48
+              Text: ="📚  Building your training module..."
+              Color: =RGBA(245, 158, 11, 1)
+              Size: =18
+              FontWeight: =FontWeight.Semibold
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+        - LMS_Gen_SubLabel:
+            Control: Label
+            Properties:
+              X: =100
+              Y: =251
+              Width: =557
+              Height: =48
+              Text: ="The Power Automate flow is processing your request and building the learning material. This may take a few minutes."
+              Color: =RGBA(156, 163, 175, 1)
+              Size: =13
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+        - LMS_Gen_NoteLabel:
+            Control: Label
+            Properties:
+              X: =100
+              Y: =310
+              Width: =557
+              Height: =24
+              Text: ="ℹ Connect your Power Automate flow via Power Apps Studio → Power Automate pane."
+              Color: =RGBA(209, 213, 219, 1)
+              Size: =12
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+    # Result panel (success)
+    - LMS_Result_Container:
+        Control: GroupContainer
+        Properties:
+          X: =585
+          Y: =124
+          Width: =757
+          Height: =480
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(229, 231, 235, 1)
+          BorderThickness: =1
+          RadiusTopLeft: =12
+          RadiusTopRight: =12
+          RadiusBottomLeft: =12
+          RadiusBottomRight: =12
+          Visible: =!varGenerating && !IsBlank(varFlowStatus)
+        Children:
+        - LMS_ResultIcon_Label:
+            Control: Label
+            Properties:
+              X: =0
+              Y: =120
+              Width: =757
+              Height: =60
+              Text: =If(varFlowStatusType = "Success", "✅", "❌")
+              Size: =48
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+        - LMS_ResultTitle_Label:
+            Control: Label
+            Properties:
+              X: =0
+              Y: =188
+              Width: =757
+              Height: =32
+              Text: =If(varFlowStatusType = "Success", "Material Generated!", "Generation Failed")
+              Color: =If(varFlowStatusType = "Success", RGBA(16, 185, 129, 1), RGBA(239, 68, 68, 1))
+              Size: =18
+              FontWeight: =FontWeight.Bold
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+        - LMS_ResultStatus_Label:
+            Control: Label
+            Properties:
+              X: =60
+              Y: =232
+              Width: =637
+              Height: =80
+              Text: =varFlowStatus
+              Color: =RGBA(107, 114, 128, 1)
+              Size: =14
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+        - LMS_DownloadLink_Label:
+            Control: Label
+            Properties:
+              X: =60
+              Y: =330
+              Width: =637
+              Height: =28
+              Text: ="Download link will appear here after the flow returns the file URL"
+              Color: =RGBA(209, 213, 219, 1)
+              Size: =13
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+    - LMS_ClearResult_Btn:
+        Control: Button
+        Properties:
+          X: =585
+          Y: =620
+          Width: =180
+          Height: =36
+          Text: ="Start Over"
+          Fill: =RGBA(0, 0, 0, 0)
+          Color: =RGBA(107, 114, 128, 1)
+          Size: =13
+          BorderThickness: =1
+          BorderColor: =RGBA(229, 231, 235, 1)
+          HoverFill: =RGBA(243, 244, 246, 1)
+          PressedFill: =RGBA(229, 231, 235, 1)
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          Visible: =!varGenerating && !IsBlank(varFlowStatus)
+          OnSelect: =Set(varFlowStatus, ""); Set(varFlowStatusType, ""); Set(varGenerating, false)
+    - LMS_FlowNote_Label:
+        Control: Label
+        Properties:
+          X: =585
+          Y: =668
+          Width: =757
+          Height: =40
+          Text: ="ℹ Wire Power Automate flow: Power Apps Studio → Power Automate pane → Add flow → call LuminaGenerativeFlow.Run(title, audience, objectives, topics, level, format)"
+          Color: =RGBA(156, 163, 175, 1)
+          Size: =11
+          VerticalAlign: =VerticalAlign.Middle

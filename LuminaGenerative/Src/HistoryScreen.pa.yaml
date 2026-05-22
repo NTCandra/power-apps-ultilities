@@ -1,0 +1,535 @@
+- HistoryScreen:
+    Control: Screen
+    Properties:
+      Fill: =RGBA(248, 249, 250, 1)
+    Children:
+    # ── Header ────────────────────────────────────────────────────────────
+    - HS_Header_BgRect:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =0
+          Width: =App.Width
+          Height: =64
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderThickness: =0
+    - HS_Header_DividerRect:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =63
+          Width: =App.Width
+          Height: =1
+          Fill: =RGBA(229, 231, 235, 1)
+          BorderThickness: =0
+    - HS_Header_BackBtn:
+        Control: Button
+        Properties:
+          X: =12
+          Y: =14
+          Width: =36
+          Height: =36
+          Text: ="←"
+          Fill: =RGBA(0, 0, 0, 0)
+          Color: =RGBA(107, 114, 128, 1)
+          Size: =18
+          BorderThickness: =0
+          HoverFill: =RGBA(243, 244, 246, 1)
+          PressedFill: =RGBA(229, 231, 235, 1)
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          OnSelect: =Navigate(HomeScreen, ScreenTransition.Fade)
+    - HS_Header_TitleLabel:
+        Control: Label
+        Properties:
+          X: =56
+          Y: =0
+          Width: =280
+          Height: =64
+          Text: ="Generation History"
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =16
+          FontWeight: =FontWeight.Bold
+          VerticalAlign: =VerticalAlign.Middle
+    - HS_Header_LogoLabel:
+        Control: Label
+        Properties:
+          X: =App.Width - 200
+          Y: =0
+          Width: =188
+          Height: =64
+          Text: ="✦ Lumina"
+          Color: =RGBA(99, 102, 241, 1)
+          Size: =14
+          FontWeight: =FontWeight.Bold
+          Align: =Align.Right
+          VerticalAlign: =VerticalAlign.Middle
+    # ── Filter Bar ────────────────────────────────────────────────────────
+    - HS_FilterBar_BgRect:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =64
+          Width: =App.Width
+          Height: =52
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderThickness: =0
+    - HS_FilterBar_DividerRect:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =115
+          Width: =App.Width
+          Height: =1
+          Fill: =RGBA(229, 231, 235, 1)
+          BorderThickness: =0
+    - HS_Filter_AllBtn:
+        Control: Button
+        Properties:
+          X: =24
+          Y: =74
+          Width: =72
+          Height: =32
+          Text: ="All"
+          Fill: =If(varHistoryFilter = "All", RGBA(99, 102, 241, 1), RGBA(255, 255, 255, 1))
+          Color: =If(varHistoryFilter = "All", RGBA(255, 255, 255, 1), RGBA(107, 114, 128, 1))
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+          BorderThickness: =1
+          BorderColor: =If(varHistoryFilter = "All", RGBA(99, 102, 241, 1), RGBA(229, 231, 235, 1))
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          OnSelect: =Set(varHistoryFilter, "All")
+    - HS_Filter_TextBtn:
+        Control: Button
+        Properties:
+          X: =104
+          Y: =74
+          Width: =80
+          Height: =32
+          Text: ="✍ Text"
+          Fill: =If(varHistoryFilter = "Text", RGBA(99, 102, 241, 1), RGBA(255, 255, 255, 1))
+          Color: =If(varHistoryFilter = "Text", RGBA(255, 255, 255, 1), RGBA(107, 114, 128, 1))
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+          BorderThickness: =1
+          BorderColor: =If(varHistoryFilter = "Text", RGBA(99, 102, 241, 1), RGBA(229, 231, 235, 1))
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          OnSelect: =Set(varHistoryFilter, "Text")
+    - HS_Filter_ImageBtn:
+        Control: Button
+        Properties:
+          X: =192
+          Y: =74
+          Width: =96
+          Height: =32
+          Text: ="🎨 Image"
+          Fill: =If(varHistoryFilter = "Image", RGBA(16, 185, 129, 1), RGBA(255, 255, 255, 1))
+          Color: =If(varHistoryFilter = "Image", RGBA(255, 255, 255, 1), RGBA(107, 114, 128, 1))
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+          BorderThickness: =1
+          BorderColor: =If(varHistoryFilter = "Image", RGBA(16, 185, 129, 1), RGBA(229, 231, 235, 1))
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          OnSelect: =Set(varHistoryFilter, "Image")
+    - HS_Filter_LearnBtn:
+        Control: Button
+        Properties:
+          X: =296
+          Y: =74
+          Width: =120
+          Height: =32
+          Text: ="📚 Learning"
+          Fill: =If(varHistoryFilter = "Learning", RGBA(245, 158, 11, 1), RGBA(255, 255, 255, 1))
+          Color: =If(varHistoryFilter = "Learning", RGBA(255, 255, 255, 1), RGBA(107, 114, 128, 1))
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+          BorderThickness: =1
+          BorderColor: =If(varHistoryFilter = "Learning", RGBA(245, 158, 11, 1), RGBA(229, 231, 235, 1))
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          OnSelect: =Set(varHistoryFilter, "Learning")
+    - HS_FilterCount_Label:
+        Control: Label
+        Properties:
+          X: =App.Width - 280
+          Y: =74
+          Width: =264
+          Height: =32
+          Text: =CountRows(
+              Filter(
+                  colGenerationHistory,
+                  varHistoryFilter = "All" || ContentType = varHistoryFilter
+              )
+          ) & " records"
+          Color: =RGBA(156, 163, 175, 1)
+          Size: =13
+          Align: =Align.Right
+          VerticalAlign: =VerticalAlign.Middle
+    # ── Left Panel - Gallery ───────────────────────────────────────────────
+    - HS_GallPanel_DividerRect:
+        Control: Rectangle
+        Properties:
+          X: =440
+          Y: =116
+          Width: =1
+          Height: =652
+          Fill: =RGBA(229, 231, 235, 1)
+          BorderThickness: =0
+    - HS_History_Gallery:
+        Control: Gallery
+        Properties:
+          X: =0
+          Y: =116
+          Width: =440
+          Height: =652
+          Items: =Filter(colGenerationHistory, UserEmail = varCurrentUser.Email && (varHistoryFilter = "All" || ContentType = varHistoryFilter))
+          Layout: =Layout.Vertical
+          TemplateSize: =92
+          TemplatePadding: =0
+          ShowScrollbar: =true
+          BorderThickness: =0
+          Fill: =RGBA(255, 255, 255, 1)
+        Children:
+        - Gall_ItemBg:
+            Control: Rectangle
+            Properties:
+              X: =0
+              Y: =0
+              Width: =440
+              Height: =92
+              Fill: =If(IsSelected(HS_History_Gallery), RGBA(238, 242, 255, 1), RGBA(255, 255, 255, 1))
+              BorderThickness: =0
+        - Gall_SeparatorRect:
+            Control: Rectangle
+            Properties:
+              X: =0
+              Y: =91
+              Width: =440
+              Height: =1
+              Fill: =RGBA(229, 231, 235, 1)
+              BorderThickness: =0
+        - Gall_TypeBadge:
+            Control: Label
+            Properties:
+              X: =16
+              Y: =16
+              Width: =72
+              Height: =22
+              Text: =ThisItem.ContentType
+              Color: =Switch(
+                  ThisItem.ContentType,
+                  "Text",     RGBA(99, 102, 241, 1),
+                  "Image",    RGBA(16, 185, 129, 1),
+                  "Learning", RGBA(245, 158, 11, 1),
+                  RGBA(107, 114, 128, 1)
+              )
+              Fill: =Switch(
+                  ThisItem.ContentType,
+                  "Text",     RGBA(238, 242, 255, 1),
+                  "Image",    RGBA(236, 253, 245, 1),
+                  "Learning", RGBA(255, 247, 237, 1),
+                  RGBA(243, 244, 246, 1)
+              )
+              Size: =11
+              FontWeight: =FontWeight.Semibold
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+              RadiusTopLeft: =4
+              RadiusTopRight: =4
+              RadiusBottomLeft: =4
+              RadiusBottomRight: =4
+        - Gall_SubTypeLabel:
+            Control: Label
+            Properties:
+              X: =96
+              Y: =16
+              Width: =240
+              Height: =22
+              Text: =ThisItem.SubType
+              Color: =RGBA(107, 114, 128, 1)
+              Size: =12
+              VerticalAlign: =VerticalAlign.Middle
+        - Gall_DateLabel:
+            Control: Label
+            Properties:
+              X: =344
+              Y: =16
+              Width: =84
+              Height: =22
+              Text: =Text(ThisItem.GeneratedOn, "dd/mm/yy")
+              Color: =RGBA(156, 163, 175, 1)
+              Size: =11
+              Align: =Align.Right
+              VerticalAlign: =VerticalAlign.Middle
+        - Gall_PreviewLabel:
+            Control: Label
+            Properties:
+              X: =16
+              Y: =44
+              Width: =408
+              Height: =36
+              Text: =Left(ThisItem.InputPrompt, 120) & If(Len(ThisItem.InputPrompt) > 120, "...", "")
+              Color: =RGBA(75, 85, 99, 1)
+              Size: =12
+              VerticalAlign: =VerticalAlign.Top
+        - Gall_HitArea:
+            Control: Button
+            Properties:
+              X: =0
+              Y: =0
+              Width: =440
+              Height: =92
+              Text: =""
+              Fill: =RGBA(0, 0, 0, 0)
+              BorderThickness: =0
+              HoverFill: =RGBA(238, 242, 255, 0.5)
+              PressedFill: =RGBA(224, 231, 255, 0.5)
+              OnSelect: =Set(varSelectedHistory, ThisItem)
+    # Empty state
+    - HS_EmptyLabel:
+        Control: Label
+        Properties:
+          X: =0
+          Y: =200
+          Width: =440
+          Height: =200
+          Text: ="No history yet.&#10;Generate some content first!"
+          Color: =RGBA(156, 163, 175, 1)
+          Size: =14
+          Align: =Align.Center
+          VerticalAlign: =VerticalAlign.Middle
+          Visible: =IsEmpty(
+              Filter(colGenerationHistory, UserEmail = varCurrentUser.Email && (varHistoryFilter = "All" || ContentType = varHistoryFilter))
+          )
+    # ── Right Panel - Detail View ─────────────────────────────────────────
+    - HS_RightPanel_BgRect:
+        Control: Rectangle
+        Properties:
+          X: =441
+          Y: =116
+          Width: =925
+          Height: =652
+          Fill: =RGBA(248, 249, 250, 1)
+          BorderThickness: =0
+    # No selection state
+    - HS_NoSelection_Container:
+        Control: GroupContainer
+        Properties:
+          X: =465
+          Y: =156
+          Width: =877
+          Height: =520
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(229, 231, 235, 1)
+          BorderThickness: =1
+          RadiusTopLeft: =12
+          RadiusTopRight: =12
+          RadiusBottomLeft: =12
+          RadiusBottomRight: =12
+          Visible: =IsBlank(varSelectedHistory)
+        Children:
+        - NS_IconLabel:
+            Control: Label
+            Properties:
+              X: =0
+              Y: =190
+              Width: =877
+              Height: =56
+              Text: ="📋"
+              Size: =48
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+        - NS_TitleLabel:
+            Control: Label
+            Properties:
+              X: =0
+              Y: =254
+              Width: =877
+              Height: =32
+              Text: ="Select an item to view details"
+              Color: =RGBA(156, 163, 175, 1)
+              Size: =15
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+    # Detail panel (item selected)
+    - HS_Detail_Container:
+        Control: GroupContainer
+        Properties:
+          X: =465
+          Y: =156
+          Width: =877
+          Height: =520
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(229, 231, 235, 1)
+          BorderThickness: =1
+          RadiusTopLeft: =12
+          RadiusTopRight: =12
+          RadiusBottomLeft: =12
+          RadiusBottomRight: =12
+          Visible: =!IsBlank(varSelectedHistory)
+        Children:
+        - Det_TypeBadge:
+            Control: Label
+            Properties:
+              X: =20
+              Y: =16
+              Width: =80
+              Height: =24
+              Text: =varSelectedHistory.ContentType
+              Color: =Switch(
+                  varSelectedHistory.ContentType,
+                  "Text",     RGBA(99, 102, 241, 1),
+                  "Image",    RGBA(16, 185, 129, 1),
+                  "Learning", RGBA(245, 158, 11, 1),
+                  RGBA(107, 114, 128, 1)
+              )
+              Fill: =Switch(
+                  varSelectedHistory.ContentType,
+                  "Text",     RGBA(238, 242, 255, 1),
+                  "Image",    RGBA(236, 253, 245, 1),
+                  "Learning", RGBA(255, 247, 237, 1),
+                  RGBA(243, 244, 246, 1)
+              )
+              Size: =12
+              FontWeight: =FontWeight.Semibold
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+              RadiusTopLeft: =6
+              RadiusTopRight: =6
+              RadiusBottomLeft: =6
+              RadiusBottomRight: =6
+        - Det_SubTypeLabel:
+            Control: Label
+            Properties:
+              X: =108
+              Y: =16
+              Width: =400
+              Height: =24
+              Text: =varSelectedHistory.SubType
+              Color: =RGBA(55, 65, 81, 1)
+              Size: =13
+              FontWeight: =FontWeight.Semibold
+              VerticalAlign: =VerticalAlign.Middle
+        - Det_DateLabel:
+            Control: Label
+            Properties:
+              X: =757
+              Y: =16
+              Width: =100
+              Height: =24
+              Text: =Text(varSelectedHistory.GeneratedOn, "dd/mm/yyyy hh:mm")
+              Color: =RGBA(156, 163, 175, 1)
+              Size: =11
+              Align: =Align.Right
+              VerticalAlign: =VerticalAlign.Middle
+        - Det_DividerRect:
+            Control: Rectangle
+            Properties:
+              X: =20
+              Y: =52
+              Width: =837
+              Height: =1
+              Fill: =RGBA(229, 231, 235, 1)
+              BorderThickness: =0
+        - Det_InputHeaderLabel:
+            Control: Label
+            Properties:
+              X: =20
+              Y: =64
+              Width: =200
+              Height: =20
+              Text: ="ORIGINAL PROMPT"
+              Color: =RGBA(156, 163, 175, 1)
+              Size: =11
+              FontWeight: =FontWeight.Semibold
+              VerticalAlign: =VerticalAlign.Middle
+        - Det_InputLabel:
+            Control: Label
+            Properties:
+              X: =20
+              Y: =88
+              Width: =837
+              Height: =80
+              Text: =varSelectedHistory.InputPrompt
+              Color: =RGBA(75, 85, 99, 1)
+              Size: =13
+              VerticalAlign: =VerticalAlign.Top
+              Overflow: =Overflow.Scroll
+        - Det_DividerRect2:
+            Control: Rectangle
+            Properties:
+              X: =20
+              Y: =180
+              Width: =837
+              Height: =1
+              Fill: =RGBA(229, 231, 235, 1)
+              BorderThickness: =0
+        - Det_OutputHeaderLabel:
+            Control: Label
+            Properties:
+              X: =20
+              Y: =192
+              Width: =200
+              Height: =20
+              Text: ="GENERATED OUTPUT"
+              Color: =RGBA(156, 163, 175, 1)
+              Size: =11
+              FontWeight: =FontWeight.Semibold
+              VerticalAlign: =VerticalAlign.Middle
+        - Det_OutputLabel:
+            Control: Label
+            Properties:
+              X: =20
+              Y: =220
+              Width: =837
+              Height: =268
+              Text: =varSelectedHistory.OutputResult
+              Color: =RGBA(17, 24, 39, 1)
+              Size: =13
+              VerticalAlign: =VerticalAlign.Top
+              Overflow: =Overflow.Scroll
+    - HS_ClearSelection_Btn:
+        Control: Button
+        Properties:
+          X: =465
+          Y: =688
+          Width: =140
+          Height: =36
+          Text: ="← Back to list"
+          Fill: =RGBA(0, 0, 0, 0)
+          Color: =RGBA(107, 114, 128, 1)
+          Size: =13
+          BorderThickness: =1
+          BorderColor: =RGBA(229, 231, 235, 1)
+          HoverFill: =RGBA(243, 244, 246, 1)
+          PressedFill: =RGBA(229, 231, 235, 1)
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          Visible: =!IsBlank(varSelectedHistory)
+          OnSelect: =Set(varSelectedHistory, Blank())
+    - HS_DataverseNote_Label:
+        Control: Label
+        Properties:
+          X: =441
+          Y: =730
+          Width: =925
+          Height: =24
+          Text: ="ℹ After import: Add Dataverse connection → replace colGenerationHistory with your lu_GenerationHistories table"
+          Color: =RGBA(156, 163, 175, 1)
+          Size: =11
+          VerticalAlign: =VerticalAlign.Middle

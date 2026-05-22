@@ -1,0 +1,525 @@
+- TextContentScreen:
+    Control: Screen
+    Properties:
+      Fill: =RGBA(248, 249, 250, 1)
+    Children:
+    # ── Header ────────────────────────────────────────────────────────────
+    - TCS_Header_BgRect:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =0
+          Width: =App.Width
+          Height: =64
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderThickness: =0
+    - TCS_Header_DividerRect:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =63
+          Width: =App.Width
+          Height: =1
+          Fill: =RGBA(229, 231, 235, 1)
+          BorderThickness: =0
+    - TCS_Header_BackBtn:
+        Control: Button
+        Properties:
+          X: =12
+          Y: =14
+          Width: =36
+          Height: =36
+          Text: ="←"
+          Fill: =RGBA(0, 0, 0, 0)
+          Color: =RGBA(107, 114, 128, 1)
+          Size: =18
+          BorderThickness: =0
+          HoverFill: =RGBA(243, 244, 246, 1)
+          PressedFill: =RGBA(229, 231, 235, 1)
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          OnSelect: =Navigate(HomeScreen, ScreenTransition.Fade)
+    - TCS_Header_TitleLabel:
+        Control: Label
+        Properties:
+          X: =56
+          Y: =0
+          Width: =280
+          Height: =64
+          Text: ="Create Content"
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =16
+          FontWeight: =FontWeight.Bold
+          VerticalAlign: =VerticalAlign.Middle
+    - TCS_Header_LogoLabel:
+        Control: Label
+        Properties:
+          X: =App.Width - 200
+          Y: =0
+          Width: =188
+          Height: =64
+          Text: ="✦ Lumina"
+          Color: =RGBA(99, 102, 241, 1)
+          Size: =14
+          FontWeight: =FontWeight.Bold
+          Align: =Align.Right
+          VerticalAlign: =VerticalAlign.Middle
+    # ── Left Panel - Form ─────────────────────────────────────────────────
+    - TCS_LeftPanel_BgRect:
+        Control: Rectangle
+        Properties:
+          X: =0
+          Y: =64
+          Width: =420
+          Height: =704
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderThickness: =0
+    - TCS_LeftPanel_DividerRect:
+        Control: Rectangle
+        Properties:
+          X: =420
+          Y: =64
+          Width: =1
+          Height: =704
+          Fill: =RGBA(229, 231, 235, 1)
+          BorderThickness: =0
+    - TCS_Form_SectionTitle:
+        Control: Label
+        Properties:
+          X: =24
+          Y: =84
+          Width: =380
+          Height: =28
+          Text: ="Configure your content"
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =15
+          FontWeight: =FontWeight.Semibold
+          VerticalAlign: =VerticalAlign.Middle
+    - TCS_ContentType_FieldLabel:
+        Control: Label
+        Properties:
+          X: =24
+          Y: =128
+          Width: =380
+          Height: =20
+          Text: ="Content Type"
+          Color: =RGBA(55, 65, 81, 1)
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+    - TCS_ContentType_DD:
+        Control: DropDown
+        Properties:
+          X: =24
+          Y: =150
+          Width: =380
+          Height: =40
+          Items: =["Email", "Blog Post", "Job Description", "Social Post / Caption", "Announcement", "Meeting Summary", "Other"]
+          Default: ="Email"
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(209, 213, 219, 1)
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =14
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+    - TCS_Audience_FieldLabel:
+        Control: Label
+        Properties:
+          X: =24
+          Y: =206
+          Width: =380
+          Height: =20
+          Text: ="Target Audience"
+          Color: =RGBA(55, 65, 81, 1)
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+    - TCS_Audience_Input:
+        Control: TextInput
+        Properties:
+          X: =24
+          Y: =228
+          Width: =380
+          Height: =40
+          Default: =""
+          HintText: ="e.g. New employees, IT team, All staff..."
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(209, 213, 219, 1)
+          FocusedBorderColor: =RGBA(99, 102, 241, 1)
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =14
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+    - TCS_Tone_FieldLabel:
+        Control: Label
+        Properties:
+          X: =24
+          Y: =284
+          Width: =240
+          Height: =20
+          Text: ="Tone"
+          Color: =RGBA(55, 65, 81, 1)
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+    - TCS_ManageTones_Btn:
+        Control: Button
+        Properties:
+          X: =302
+          Y: =280
+          Width: =104
+          Height: =24
+          Text: ="+ Custom Tone"
+          Fill: =RGBA(0, 0, 0, 0)
+          Color: =RGBA(99, 102, 241, 1)
+          Size: =12
+          BorderThickness: =0
+          HoverFill: =RGBA(238, 242, 255, 1)
+          PressedFill: =RGBA(224, 231, 255, 1)
+          RadiusTopLeft: =6
+          RadiusTopRight: =6
+          RadiusBottomLeft: =6
+          RadiusBottomRight: =6
+          OnSelect: =Navigate(ToneManagerScreen, ScreenTransition.Fade)
+    - TCS_Tone_DD:
+        Control: DropDown
+        Properties:
+          X: =24
+          Y: =306
+          Width: =380
+          Height: =40
+          Items: =colAllTones.ToneName
+          Default: ="Professional"
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(209, 213, 219, 1)
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =14
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+    - TCS_Context_FieldLabel:
+        Control: Label
+        Properties:
+          X: =24
+          Y: =362
+          Width: =380
+          Height: =20
+          Text: ="Topic / Context"
+          Color: =RGBA(55, 65, 81, 1)
+          Size: =13
+          FontWeight: =FontWeight.Semibold
+    - TCS_Context_Input:
+        Control: TextInput
+        Properties:
+          X: =24
+          Y: =384
+          Width: =380
+          Height: =168
+          Mode: =TextInputMode.MultiLine
+          Default: =""
+          HintText: ="Describe what you want to write about. Include key points, context, or any specific requirements."
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(209, 213, 219, 1)
+          FocusedBorderColor: =RGBA(99, 102, 241, 1)
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =14
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+    - TCS_Generate_Btn:
+        Control: Button
+        Properties:
+          X: =24
+          Y: =572
+          Width: =380
+          Height: =48
+          Text: =If(varGenerating, "Generating...", "✦  Generate Content")
+          Fill: =If(varGenerating, RGBA(165, 180, 252, 1), RGBA(99, 102, 241, 1))
+          Color: =RGBA(255, 255, 255, 1)
+          FontWeight: =FontWeight.Semibold
+          Size: =15
+          BorderThickness: =0
+          RadiusTopLeft: =10
+          RadiusTopRight: =10
+          RadiusBottomLeft: =10
+          RadiusBottomRight: =10
+          HoverFill: =If(varGenerating, RGBA(165, 180, 252, 1), RGBA(67, 56, 202, 1))
+          PressedFill: =RGBA(55, 48, 163, 1)
+          DisplayMode: =If(varGenerating || IsBlank(TCS_Context_Input.Text), DisplayMode.Disabled, DisplayMode.Edit)
+          OnSelect: =Set(varGenerating, true)
+    - TCS_ClearForm_Btn:
+        Control: Button
+        Properties:
+          X: =24
+          Y: =632
+          Width: =180
+          Height: =36
+          Text: ="Clear Form"
+          Fill: =RGBA(0, 0, 0, 0)
+          Color: =RGBA(107, 114, 128, 1)
+          Size: =13
+          BorderThickness: =1
+          BorderColor: =RGBA(229, 231, 235, 1)
+          HoverFill: =RGBA(243, 244, 246, 1)
+          PressedFill: =RGBA(229, 231, 235, 1)
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          OnSelect: =Set(varOutputText, ""); Set(varGenerating, false)
+    # ── Right Panel - Output ──────────────────────────────────────────────
+    - TCS_RightPanel_BgRect:
+        Control: Rectangle
+        Properties:
+          X: =421
+          Y: =64
+          Width: =945
+          Height: =704
+          Fill: =RGBA(248, 249, 250, 1)
+          BorderThickness: =0
+    - TCS_Output_HeaderLabel:
+        Control: Label
+        Properties:
+          X: =445
+          Y: =84
+          Width: =500
+          Height: =28
+          Text: ="Generated Content"
+          Color: =RGBA(17, 24, 39, 1)
+          Size: =15
+          FontWeight: =FontWeight.Semibold
+          VerticalAlign: =VerticalAlign.Middle
+    - TCS_Output_SubLabel:
+        Control: Label
+        Properties:
+          X: =445
+          Y: =116
+          Width: =897
+          Height: =20
+          Text: ="Your AI-generated content will appear here."
+          Color: =RGBA(156, 163, 175, 1)
+          Size: =12
+          VerticalAlign: =VerticalAlign.Middle
+          Visible: =!varGenerating && IsBlank(varOutputText)
+    # Placeholder panel (empty state)
+    - TCS_Placeholder_Container:
+        Control: GroupContainer
+        Properties:
+          X: =445
+          Y: =144
+          Width: =897
+          Height: =520
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(229, 231, 235, 1)
+          BorderThickness: =1
+          RadiusTopLeft: =12
+          RadiusTopRight: =12
+          RadiusBottomLeft: =12
+          RadiusBottomRight: =12
+          Visible: =!varGenerating && IsBlank(varOutputText)
+        Children:
+        - PH_IconLabel:
+            Control: Label
+            Properties:
+              X: =0
+              Y: =178
+              Width: =897
+              Height: =60
+              Text: ="✦"
+              Color: =RGBA(199, 210, 254, 1)
+              Size: =52
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+        - PH_TitleLabel:
+            Control: Label
+            Properties:
+              X: =0
+              Y: =248
+              Width: =897
+              Height: =32
+              Text: ="Ready to generate"
+              Color: =RGBA(156, 163, 175, 1)
+              Size: =16
+              FontWeight: =FontWeight.Semibold
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+        - PH_DescLabel:
+            Control: Label
+            Properties:
+              X: =200
+              Y: =288
+              Width: =497
+              Height: =44
+              Text: ="Fill in the form and click Generate Content to get your AI-crafted text."
+              Color: =RGBA(209, 213, 219, 1)
+              Size: =13
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+    # Generating / loading panel
+    - TCS_Generating_Container:
+        Control: GroupContainer
+        Properties:
+          X: =445
+          Y: =144
+          Width: =897
+          Height: =520
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(229, 231, 235, 1)
+          BorderThickness: =1
+          RadiusTopLeft: =12
+          RadiusTopRight: =12
+          RadiusBottomLeft: =12
+          RadiusBottomRight: =12
+          Visible: =varGenerating
+        Children:
+        - Gen_SpinnerLabel:
+            Control: Label
+            Properties:
+              X: =0
+              Y: =210
+              Width: =897
+              Height: =48
+              Text: ="✦  Generating your content..."
+              Color: =RGBA(99, 102, 241, 1)
+              Size: =18
+              FontWeight: =FontWeight.Semibold
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+        - Gen_SubLabel:
+            Control: Label
+            Properties:
+              X: =180
+              Y: =266
+              Width: =537
+              Height: =36
+              Text: ="Your Copilot Studio agent is processing the request. Please wait a moment."
+              Color: =RGBA(156, 163, 175, 1)
+              Size: =13
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+        - Gen_NoteLabel:
+            Control: Label
+            Properties:
+              X: =180
+              Y: =320
+              Width: =537
+              Height: =24
+              Text: ="ℹ Connect your Copilot Studio agent in Power Apps Studio to enable this."
+              Color: =RGBA(209, 213, 219, 1)
+              Size: =12
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+    # Output content panel
+    - TCS_Output_Container:
+        Control: GroupContainer
+        Properties:
+          X: =445
+          Y: =144
+          Width: =897
+          Height: =500
+          Fill: =RGBA(255, 255, 255, 1)
+          BorderColor: =RGBA(229, 231, 235, 1)
+          BorderThickness: =1
+          RadiusTopLeft: =12
+          RadiusTopRight: =12
+          RadiusBottomLeft: =12
+          RadiusBottomRight: =12
+          Visible: =!varGenerating && !IsBlank(varOutputText)
+        Children:
+        - Out_TypeBadgeLabel:
+            Control: Label
+            Properties:
+              X: =20
+              Y: =16
+              Width: =120
+              Height: =24
+              Text: =TCS_ContentType_DD.SelectedText.Value
+              Color: =RGBA(99, 102, 241, 1)
+              Fill: =RGBA(238, 242, 255, 1)
+              Size: =12
+              FontWeight: =FontWeight.Semibold
+              Align: =Align.Center
+              VerticalAlign: =VerticalAlign.Middle
+              RadiusTopLeft: =6
+              RadiusTopRight: =6
+              RadiusBottomLeft: =6
+              RadiusBottomRight: =6
+        - Out_ContentLabel:
+            Control: Label
+            Properties:
+              X: =20
+              Y: =56
+              Width: =857
+              Height: =428
+              Text: =varOutputText
+              Color: =RGBA(17, 24, 39, 1)
+              Size: =14
+              VerticalAlign: =VerticalAlign.Top
+              Overflow: =Overflow.Scroll
+    - TCS_SaveHistory_Btn:
+        Control: Button
+        Properties:
+          X: =445
+          Y: =656
+          Width: =196
+          Height: =40
+          Text: ="💾  Save to History"
+          Fill: =RGBA(255, 255, 255, 1)
+          Color: =RGBA(99, 102, 241, 1)
+          Size: =14
+          BorderColor: =RGBA(99, 102, 241, 1)
+          BorderThickness: =1
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          HoverFill: =RGBA(238, 242, 255, 1)
+          PressedFill: =RGBA(224, 231, 255, 1)
+          Visible: =!varGenerating && !IsBlank(varOutputText)
+          OnSelect: |-
+            =Collect(colGenerationHistory, {
+                RecordID: GUID(),
+                UserEmail: varCurrentUser.Email,
+                ContentType: "Text",
+                SubType: TCS_ContentType_DD.SelectedText.Value,
+                InputPrompt: TCS_Context_Input.Text,
+                OutputResult: varOutputText,
+                GeneratedOn: Now()
+            });
+            Notify("Saved to history!", NotificationType.Success)
+    - TCS_CopyOutput_Btn:
+        Control: Button
+        Properties:
+          X: =653
+          Y: =656
+          Width: =152
+          Height: =40
+          Text: ="📋  Copy Text"
+          Fill: =RGBA(0, 0, 0, 0)
+          Color: =RGBA(107, 114, 128, 1)
+          Size: =13
+          BorderThickness: =1
+          BorderColor: =RGBA(229, 231, 235, 1)
+          HoverFill: =RGBA(243, 244, 246, 1)
+          PressedFill: =RGBA(229, 231, 235, 1)
+          RadiusTopLeft: =8
+          RadiusTopRight: =8
+          RadiusBottomLeft: =8
+          RadiusBottomRight: =8
+          Visible: =!varGenerating && !IsBlank(varOutputText)
+    - TCS_CopilotNote_Label:
+        Control: Label
+        Properties:
+          X: =445
+          Y: =706
+          Width: =897
+          Height: =24
+          Text: ="ℹ To activate AI: in Power Apps Studio → Insert → Copilot → select your agent"
+          Color: =RGBA(156, 163, 175, 1)
+          Size: =11
+          VerticalAlign: =VerticalAlign.Middle
